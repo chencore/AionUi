@@ -47,9 +47,7 @@ describe('GitSkillService', () => {
     });
 
     it('returns configured sources', async () => {
-      const mockSources = [
-        { id: 'test-id', name: 'Test', url: 'https://example.com/repo.git', createdAt: Date.now() },
-      ];
+      const mockSources = [{ id: 'test-id', name: 'Test', url: 'https://example.com/repo.git', createdAt: Date.now() }];
       vi.mocked(ProcessConfig.get).mockReturnValue(mockSources);
       const sources = await service.listSources();
       expect(sources).toHaveLength(1);

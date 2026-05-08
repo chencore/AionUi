@@ -7,7 +7,7 @@
 import React, { useState, useEffect } from 'react';
 import { ipcBridge } from '@/common';
 import { Input, Button, Form, Message } from '@arco-design/web-react';
-import { AionModal } from '@/renderer/components/base/AionModal';
+import AionModal from '@/renderer/components/base/AionModal';
 import { useTranslation } from 'react-i18next';
 import type { GitSkillSource } from '@/common/types/gitSkill';
 
@@ -18,12 +18,7 @@ interface GitSkillSourceModalProps {
   editingSource?: GitSkillSource | null;
 }
 
-const GitSkillSourceModal: React.FC<GitSkillSourceModalProps> = ({
-  visible,
-  onCancel,
-  onSuccess,
-  editingSource,
-}) => {
+const GitSkillSourceModal: React.FC<GitSkillSourceModalProps> = ({ visible, onCancel, onSuccess, editingSource }) => {
   const { t } = useTranslation();
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
@@ -45,7 +40,7 @@ const GitSkillSourceModal: React.FC<GitSkillSourceModalProps> = ({
   }, [visible, editingSource, form]);
 
   const handleTestConnection = async () => {
-    const values = await form.validateFields();
+    const values = await form.validate();
     setTesting(true);
     try {
       let result;
@@ -76,7 +71,7 @@ const GitSkillSourceModal: React.FC<GitSkillSourceModalProps> = ({
   };
 
   const handleSubmit = async () => {
-    const values = await form.validateFields();
+    const values = await form.validate();
     setLoading(true);
     try {
       let result;
@@ -129,9 +124,7 @@ const GitSkillSourceModal: React.FC<GitSkillSourceModalProps> = ({
           <Button onClick={handleTestConnection} loading={testing}>
             {t('settings.gitSkill.testConnection', { defaultValue: 'Test Connection' })}
           </Button>
-          <Button onClick={onCancel}>
-            {t('common.cancel', { defaultValue: 'Cancel' })}
-          </Button>
+          <Button onClick={onCancel}>{t('common.cancel', { defaultValue: 'Cancel' })}</Button>
           <Button type='primary' onClick={handleSubmit} loading={loading}>
             {t('common.save', { defaultValue: 'Save' })}
           </Button>
@@ -142,14 +135,18 @@ const GitSkillSourceModal: React.FC<GitSkillSourceModalProps> = ({
         <Form.Item
           label={t('settings.gitSkill.nameLabel', { defaultValue: 'Name' })}
           field='name'
-          rules={[{ required: true, message: t('settings.gitSkill.nameRequired', { defaultValue: 'Please enter a name' }) }]}
+          rules={[
+            { required: true, message: t('settings.gitSkill.nameRequired', { defaultValue: 'Please enter a name' }) },
+          ]}
         >
           <Input placeholder={t('settings.gitSkill.namePlaceholder', { defaultValue: 'e.g. Company Skills' })} />
         </Form.Item>
         <Form.Item
           label={t('settings.gitSkill.urlLabel', { defaultValue: 'Git Repository URL' })}
           field='url'
-          rules={[{ required: true, message: t('settings.gitSkill.urlRequired', { defaultValue: 'Please enter a URL' }) }]}
+          rules={[
+            { required: true, message: t('settings.gitSkill.urlRequired', { defaultValue: 'Please enter a URL' }) },
+          ]}
         >
           <Input placeholder='https://host/owner/repo.git' />
         </Form.Item>

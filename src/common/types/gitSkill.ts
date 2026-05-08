@@ -5,11 +5,11 @@
  */
 
 export type GitSkillSource = {
-  id: string;           // uuid
-  name: string;         // user-defined name
-  url: string;          // git repository URL
-  username?: string;    // auth username
-  token?: string;       // PAT or password
+  id: string; // uuid
+  name: string; // user-defined name
+  url: string; // git repository URL
+  username?: string; // auth username
+  token?: string; // PAT or password
   createdAt: number;
 };
 
@@ -27,7 +27,7 @@ export type GitInstalledSkillMeta = {
 export type DiscoveredSkill = {
   name: string;
   description?: string;
-  path: string;         // relative to repo root
+  path: string; // relative to repo root
   alreadyInstalled: boolean;
   hasUpdate?: boolean;
 };

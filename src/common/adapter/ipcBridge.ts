@@ -357,17 +357,15 @@ export const gitSkill = {
       { success: boolean; skills?: DiscoveredSkill[]; error?: string },
       { sourceId: string }
     >('git-skill.skill.discover'),
-    install: bridge.buildProvider<
-      GitSkillInstallResult,
-      { sourceId: string; skillPath: string }
-    >('git-skill.skill.install'),
+    install: bridge.buildProvider<GitSkillInstallResult, { sourceId: string; skillPath: string }>(
+      'git-skill.skill.install'
+    ),
     update: bridge.buildProvider<GitSkillInstallResult, { sourceId: string; skillName: string }>(
       'git-skill.skill.update'
     ),
-    checkUpdate: bridge.buildProvider<
-      GitSkillUpdateCheckResult,
-      { sourceId: string; skillName: string }
-    >('git-skill.skill.check-update'),
+    checkUpdate: bridge.buildProvider<GitSkillUpdateCheckResult, { sourceId: string; skillName: string }>(
+      'git-skill.skill.check-update'
+    ),
     listInstalled: bridge.buildProvider<GitInstalledSkillMeta[], void>('git-skill.skill.list-installed'),
   },
 };

@@ -7,7 +7,7 @@
 import React, { useState, useCallback } from 'react';
 import { ipcBridge } from '@/common';
 import { Button, Message, Select, Spin, Empty } from '@arco-design/web-react';
-import { AionModal } from '@/renderer/components/base/AionModal';
+import AionModal from '@/renderer/components/base/AionModal';
 import { useTranslation } from 'react-i18next';
 import type { GitSkillSource, DiscoveredSkill } from '@/common/types/gitSkill';
 
@@ -18,12 +18,7 @@ interface GitSkillImportModalProps {
   sources: GitSkillSource[];
 }
 
-const GitSkillImportModal: React.FC<GitSkillImportModalProps> = ({
-  visible,
-  onCancel,
-  onSuccess,
-  sources,
-}) => {
+const GitSkillImportModal: React.FC<GitSkillImportModalProps> = ({ visible, onCancel, onSuccess, sources }) => {
   const { t } = useTranslation();
   const [selectedSourceId, setSelectedSourceId] = useState<string>('');
   const [discovering, setDiscovering] = useState(false);
@@ -42,7 +37,9 @@ const GitSkillImportModal: React.FC<GitSkillImportModalProps> = ({
           Message.info(t('settings.gitSkill.noSkillsFound', { defaultValue: 'No skills found in this repository' }));
         }
       } else {
-        Message.error(result.error || t('settings.gitSkill.discoverFailed', { defaultValue: 'Failed to discover skills' }));
+        Message.error(
+          result.error || t('settings.gitSkill.discoverFailed', { defaultValue: 'Failed to discover skills' })
+        );
       }
     } catch (error) {
       Message.error(t('settings.gitSkill.discoverError', { defaultValue: 'Error discovering skills' }));
@@ -63,12 +60,12 @@ const GitSkillImportModal: React.FC<GitSkillImportModalProps> = ({
             defaultValue: `Skill "${result.skillName}" installed successfully`,
           })
         );
-        setDiscoveredSkills((prev) =>
-          prev.map((s) => (s.path === skillPath ? { ...s, alreadyInstalled: true } : s))
-        );
+        setDiscoveredSkills((prev) => prev.map((s) => (s.path === skillPath ? { ...s, alreadyInstalled: true } : s)));
         onSuccess();
       } else {
-        Message.error(result.error || t('settings.gitSkill.installFailed', { defaultValue: 'Failed to install skill' }));
+        Message.error(
+          result.error || t('settings.gitSkill.installFailed', { defaultValue: 'Failed to install skill' })
+        );
       }
     } catch (error) {
       Message.error(t('settings.gitSkill.installError', { defaultValue: 'Error installing skill' }));

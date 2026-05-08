@@ -80,11 +80,7 @@ const GitSkillSourceList: React.FC<GitSkillSourceListProps> = ({ sources, onChan
             <Plus size={14} className='mr-4px' />
             {t('settings.gitSkill.addSource', { defaultValue: 'Add Source' })}
           </Button>
-          <Button
-            size='small'
-            onClick={() => setShowImportModal(true)}
-            disabled={sources.length === 0}
-          >
+          <Button size='small' onClick={() => setShowImportModal(true)} disabled={sources.length === 0}>
             <Download size={14} className='mr-4px' />
             {t('settings.gitSkill.importSkills', { defaultValue: 'Import Skills' })}
           </Button>

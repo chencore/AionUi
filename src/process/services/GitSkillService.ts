@@ -96,11 +96,9 @@ async function copyDirectory(src: string, dest: string): Promise<void> {
 
 async function getLatestCommitHash(repoDir: string, filePath: string): Promise<string | null> {
   try {
-    const { stdout } = await safeExecFile(
-      'git',
-      ['-C', repoDir, 'log', '-1', '--format=%H', '--', filePath],
-      { timeout: GIT_TIMEOUT }
-    );
+    const { stdout } = await safeExecFile('git', ['-C', repoDir, 'log', '-1', '--format=%H', '--', filePath], {
+      timeout: GIT_TIMEOUT,
+    });
     return stdout.trim() || null;
   } catch {
     return null;
@@ -136,7 +134,7 @@ export class GitSkillService {
   }
 
   async listSources(): Promise<GitSkillSource[]> {
-    return ProcessConfig.get('gitSkillSources') || [];
+    return (await ProcessConfig.get('gitSkillSources')) || [];
   }
 
   async addSource(input: GitSkillSourceInput): Promise<GitSkillSourceAddResult> {
@@ -247,9 +245,7 @@ export class GitSkillService {
       const skillDirs = await scanForSkillDirs(cacheDir, '');
 
       const skills: DiscoveredSkill[] = skillDirs.map((dir) => {
-        const installed = installedMetas.find(
-          (m) => m.sourceId === sourceId && m.skillDirInRepo === dir.path
-        );
+        const installed = installedMetas.find((m) => m.sourceId === sourceId && m.skillDirInRepo === dir.path);
         return {
           name: dir.name,
           path: dir.path,
@@ -310,16 +306,16 @@ export class GitSkillService {
       };
       await fs.writeFile(path.join(targetDir, '.git-source.json'), JSON.stringify(meta, null, 2), 'utf-8');
 
-      const installed = ProcessConfig.get('gitInstalledSkills') || [];
+      const installed: GitInstalledSkillMeta[] = (await ProcessConfig.get('gitInstalledSkills')) || [];
       installed.push(meta);
-      ProcessConfig.set('gitInstalledSkills', installed);
+      await ProcessConfig.set('gitInstalledSkills', installed);
 
       return { success: true, skillName };
     });
   }
 
   async listInstalledSkills(): Promise<GitInstalledSkillMeta[]> {
-    return ProcessConfig.get('gitInstalledSkills') || [];
+    return (await ProcessConfig.get('gitInstalledSkills')) || [];
   }
 
   async checkUpdate(sourceId: string, skillName: string): Promise<GitSkillUpdateCheckResult> {

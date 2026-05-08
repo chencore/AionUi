@@ -198,9 +198,9 @@ export interface IConfigStorageRefer {
   // (true) or remain in the main chat window (false). Default true.
   'pet.confirmEnabled'?: boolean;
   /** Git skill sources configured by the user */
-  'gitSkillSources'?: GitSkillSource[];
+  gitSkillSources?: GitSkillSource[];
   /** Metadata for skills installed from git repositories */
-  'gitInstalledSkills'?: GitInstalledSkillMeta[];
+  gitInstalledSkills?: GitInstalledSkillMeta[];
 }
 
 export interface IEnvStorageRefer {
