@@ -5,6 +5,8 @@ import React, { useCallback, useEffect, useRef, useState, useMemo } from 'react'
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import SettingsPageWrapper from './components/SettingsPageWrapper';
+import { useGitSkillSources } from '@/renderer/hooks/useGitSkillSources';
+import { GitSkillSourceList } from '@/renderer/components/settings/GitSkillImporter';
 
 // Skill 信息类型 / Skill info type
 interface SkillInfo {
@@ -63,6 +65,7 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
   const [customPathValue, setCustomPathValue] = useState('');
   const [refreshing, setRefreshing] = useState(false);
   const [builtinAutoSkills, setBuiltinAutoSkills] = useState<Array<{ name: string; description: string }>>([]);
+  const { sources: gitSources, mutateSources: mutateGitSources } = useGitSkillSources();
 
   const mySkills = useMemo(() => availableSkills.filter((s) => s.source !== 'extension'), [availableSkills]);
   const extensionSkills = useMemo(() => availableSkills.filter((s) => s.source === 'extension'), [availableSkills]);
@@ -387,6 +390,15 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
             )}
           </div>
         )}
+
+        {/* ======== Git Skill Sources ======== */}
+        <GitSkillSourceList
+          sources={gitSources}
+          onChange={() => {
+            void mutateGitSources();
+            void fetchData();
+          }}
+        />
 
         {/* ======== 我的技能 / My Skills ======== */}
         <div className='px-[16px] md:px-[32px] py-32px bg-base rd-16px md:rd-24px shadow-sm border border-b-base relative overflow-hidden transition-all'>
