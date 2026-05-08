@@ -22,6 +22,15 @@ import type {
 } from '../update/updateTypes';
 import type { ProtocolDetectionRequest, ProtocolDetectionResponse } from '../utils/protocolDetector';
 import type { SpeechToTextRequest, SpeechToTextResult } from '../types/speech';
+import type {
+  GitSkillSource,
+  GitSkillSourceInput,
+  GitSkillSourceAddResult,
+  DiscoveredSkill,
+  GitSkillInstallResult,
+  GitInstalledSkillMeta,
+  GitSkillUpdateCheckResult,
+} from '../types/gitSkill';
 
 export const shell = {
   openFile: bridge.buildProvider<void, string>('open-file'), // 使用系统默认程序打开文件
@@ -333,6 +342,34 @@ export const fs = {
   // Skills Market: inject/remove the aionui-skills builtin skill
   enableSkillsMarket: bridge.buildProvider<IBridgeResponse, void>('enable-skills-market'),
   disableSkillsMarket: bridge.buildProvider<IBridgeResponse, void>('disable-skills-market'),
+};
+
+export const gitSkill = {
+  source: {
+    list: bridge.buildProvider<GitSkillSource[], void>('git-skill.source.list'),
+    add: bridge.buildProvider<GitSkillSourceAddResult, GitSkillSourceInput>('git-skill.source.add'),
+    update: bridge.buildProvider<GitSkillSourceAddResult, GitSkillSource>('git-skill.source.update'),
+    remove: bridge.buildProvider<boolean, { id: string }>('git-skill.source.remove'),
+    test: bridge.buildProvider<{ success: boolean; error?: string }, { id: string }>('git-skill.source.test'),
+  },
+  skill: {
+    discover: bridge.buildProvider<
+      { success: boolean; skills?: DiscoveredSkill[]; error?: string },
+      { sourceId: string }
+    >('git-skill.skill.discover'),
+    install: bridge.buildProvider<
+      GitSkillInstallResult,
+      { sourceId: string; skillPath: string }
+    >('git-skill.skill.install'),
+    update: bridge.buildProvider<GitSkillInstallResult, { sourceId: string; skillName: string }>(
+      'git-skill.skill.update'
+    ),
+    checkUpdate: bridge.buildProvider<
+      GitSkillUpdateCheckResult,
+      { sourceId: string; skillName: string }
+    >('git-skill.skill.check-update'),
+    listInstalled: bridge.buildProvider<GitInstalledSkillMeta[], void>('git-skill.skill.list-installed'),
+  },
 };
 
 export const speechToText = {
