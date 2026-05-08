@@ -52,6 +52,7 @@ const STORAGE_PATH = {
   skills: 'skills',
   builtinSkills: 'builtin-skills',
   cronSkills: 'cron-skills',
+  gitSkillRepos: 'git-skill-repos',
 };
 
 const getHomePage = getConfigPath;
@@ -366,6 +367,13 @@ const getCronSkillsDir = () => {
 };
 
 /**
+ * Get the directory for git-based skill repositories.
+ */
+const getGitSkillReposDir = () => {
+  return path.join(cacheDir, STORAGE_PATH.gitSkillRepos);
+};
+
+/**
  * 初始化内置助手的规则和技能文件到用户目录
  * Initialize builtin assistant rule and skill files to user directory
  */
@@ -459,6 +467,12 @@ const initBuiltinAssistantRules = async (): Promise<void> => {
   const cronSkillsDir = getCronSkillsDir();
   if (!existsSync(cronSkillsDir)) {
     mkdirSync(cronSkillsDir);
+  }
+
+  // Ensure git skill repos directory exists
+  const gitSkillReposDir = getGitSkillReposDir();
+  if (!existsSync(gitSkillReposDir)) {
+    mkdirSync(gitSkillReposDir);
   }
 
   // 确保助手目录存在 / Ensure assistants directory exists
@@ -1117,6 +1131,7 @@ export {
   getBuiltinSkillsCopyDir,
   getAutoSkillsDir,
   getCronSkillsDir,
+  getGitSkillReposDir,
   BUILTIN_IMAGE_GEN_ID,
   getBuiltinMcpScriptPath,
 };
