@@ -6,6 +6,7 @@
 
 import type { AcpBackend, AcpBackendAll, AcpBackendConfig } from '@/common/types/acpTypes';
 import type { SpeechToTextConfig } from '@/common/types/speech';
+import type { GitSkillSource, GitInstalledSkillMeta } from '@/common/types/gitSkill';
 import { storage } from '@office-ai/platform';
 
 /**
@@ -196,6 +197,10 @@ export interface IConfigStorageRefer {
   // Desktop Pet: whether tool-call confirmations are routed to the pet's bubble
   // (true) or remain in the main chat window (false). Default true.
   'pet.confirmEnabled'?: boolean;
+  /** Git skill sources configured by the user */
+  'gitSkillSources'?: GitSkillSource[];
+  /** Metadata for skills installed from git repositories */
+  'gitInstalledSkills'?: GitInstalledSkillMeta[];
 }
 
 export interface IEnvStorageRefer {
